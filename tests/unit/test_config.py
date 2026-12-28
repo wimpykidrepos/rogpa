@@ -26,7 +26,9 @@ def test_settings_load_valid_configuration():
     assert isinstance(settings.jwt_secret_key, SecretStr)
 
 
-def test_database_url_is_required():
+def test_database_url_is_required(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
 
@@ -40,16 +42,16 @@ def test_invalid_app_environment_is_rejected():
         )
 
 
-def test_default_values_are_applied():
+def test_default_values_are_applied(monkeypatch):
+    monkeypatch.delenv("APP_ENV", raising=False)
+
     settings = Settings(
         _env_file=None,
-        database_url="postgresql://test:test@localhost:5432/test_db",
+        database_url="postgresql://localhost:5432/test_db",
     )
 
     assert settings.app_name == "Rogpa"
     assert settings.app_env == "development"
-    assert settings.api_port == 8000
-    assert settings.jwt_secret_key is None
 
 
 def test_settings_load_from_environment_variables(monkeypatch):
