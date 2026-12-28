@@ -1,11 +1,14 @@
 from fastapi import FastAPI
 
 from app.api.routes import health
+from app.core.config import get_settings
+
+settings = get_settings()
 
 app = FastAPI(
-    title="Rogpa API",
+    title=settings.app_name + " API",
     description="Backend API for the Rogpa AI front-desk assistant.",
-    version="0.1.0",
+    version=settings.app_version,
 )
 
 app.include_router(health.router)

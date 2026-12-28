@@ -3,7 +3,7 @@ name: Rogpa CI
 
 'on':
   push:
-    branches: [main, develop]
+    branches: [main, develop, 'feat/**']
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
@@ -41,10 +41,9 @@ jobs:
       - name: Check formatting
         run: ruff format --check .
 
-      - name: Run unit tests
+            - name: Run unit tests
         env:
-          DATABASE_URL: postgresql://rogpa:rogpa_dev_password@localhost:5432/rogpa
-          APP_ENV: testing
+          DATABASE_URL: "postgresql://rogpa:rogpa_dev_password@localhost:5432/rogpa"
         run: |
           if find tests -type f \( -name "test_*.py" -o -name "*_test.py" \) -print -quit | grep -q .; then
             pytest
