@@ -7,6 +7,8 @@ from logging.config import fileConfig
 
 from alembic import context
 from app.core.config import get_settings
+from app.db import models  # noqa: F401
+from app.db.base import Base
 from sqlalchemy import create_engine, pool
 from sqlalchemy.engine import make_url
 
@@ -20,8 +22,7 @@ settings = get_settings()
 # Use Psycopg 3 explicitly as the PostgreSQL driver.
 database_url = make_url(settings.database_url).set(drivername="postgresql+psycopg")
 
-# No SQLAlchemy models exist yet.
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
